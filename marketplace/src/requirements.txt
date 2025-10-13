@@ -6,3 +6,4 @@ pytest-mock
 responses
 requests
 beautifulsoup4
+tenacity
