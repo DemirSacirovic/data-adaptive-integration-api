@@ -1,0 +1,16 @@
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache
+.git
+.gitignore
+*.md
+.env
+.venv
+env/
+venv/
+.ruff_cache
+*.csv
+*.json
