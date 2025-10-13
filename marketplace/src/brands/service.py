@@ -1,7 +1,13 @@
 import requests
 from bs4 import BeautifulSoup
+from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 
 
+@retry(
+    stop=stop_after_attempt(3),
+    wait=wait_exponential(multiplier=1, min=2, max=10),
+    retry=retry_if_exception_type((requests.exceptions.RequestException, requests.exceptions.Timeout)),
+)
 def scrape_brands(include: list[str] | None = None, exclude: list[str] | None = None):
     response = requests.get("https://swissmarketplace.group")
     soup = BeautifulSoup(response.text, "html.parser")
