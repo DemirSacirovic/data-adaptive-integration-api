@@ -2,7 +2,7 @@ import requests
 from bs4 import BeautifulSoup
 
 
-def scrape_brands():
+def scrape_brands(include: list[str] | None = None, exclude: list[str] | None = None):
     response = requests.get("https://swissmarketplace.group")
     soup = BeautifulSoup(response.text, "html.parser")
 
@@ -32,5 +32,10 @@ def scrape_brands():
         for brand in brands:
             brand_link = brand.find("figure").find("a")["href"]
             data[brand_text].append(brand_link)
+
+    if include:
+        data = {k: v for k, v in data.items() if k in include}
+    elif exclude:
+        data = {k: v for k, v in data.items() if k not in exclude}
 
     return data
