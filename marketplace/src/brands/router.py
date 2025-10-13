@@ -13,8 +13,6 @@ def get_brands(
 ):
     """Get SMG brand links grouped by vertical."""
     if include and exclude:
-        raise HTTPException(
-            status_code=400, detail="Cannot use both 'include' and 'exclude'"
-        )
+        raise HTTPException(status_code=400, detail="Cannot use both 'include' and 'exclude'")
 
     return scrape_brands(include=include, exclude=exclude)

@@ -6,9 +6,7 @@ def scrape_brands(include: list[str] | None = None, exclude: list[str] | None = 
     response = requests.get("https://swissmarketplace.group")
     soup = BeautifulSoup(response.text, "html.parser")
 
-    meet_section = soup.find(
-        "div", class_="wp-block-uagb-advanced-heading", string="Meet our Brands"
-    )
+    meet_section = soup.find("div", class_="wp-block-uagb-advanced-heading", string="Meet our Brands")
 
     if not meet_section:
         raise ValueError("Page is broken!")

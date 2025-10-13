@@ -3,6 +3,7 @@
 from fastapi import FastAPI
 
 from src.brands.router import router as brands_router
+from src.careers.router import router as careers_router
 
 app = FastAPI(
     title="Scraping API",
@@ -11,6 +12,7 @@ app = FastAPI(
 )
 
 app.include_router(brands_router)
+app.include_router(careers_router)
 
 
 @app.get("/")
