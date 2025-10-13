@@ -1,6 +1,13 @@
 from playwright.sync_api import sync_playwright
+from playwright._impl._errors import Error as PlaywrightError, TimeoutError as PlaywrightTimeoutError
+from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 
 
+@retry(
+    stop=stop_after_attempt(3),
+    wait=wait_exponential(multiplier=1, min=2, max=10),
+    retry=retry_if_exception_type((PlaywrightError, PlaywrightTimeoutError)),
+)
 def scrape_careers(include: list[str] | None = None, exclude: list[str] | None = None):
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
