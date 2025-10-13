@@ -1,0 +1,32 @@
+import requests
+from bs4 import BeautifulSoup
+
+response = requests.get("https://swissmarketplace.group")
+soup = BeautifulSoup(response.text, "html.parser")
+
+meet_section = soup.find(
+    "div", class_="wp-block-uagb-advanced-heading", string="Meet our Brands"
+)
+
+if not meet_section:
+    raise ValueError("Page is broken!")
+
+categories_headings = meet_section.find_next("div")
+
+if not categories_headings:
+    raise ValueError("Page is broken!")
+
+categories = categories_headings.find_all("div", class_="portfolio-headings")
+
+data = {}
+
+for category in categories:
+    brand_text = category.get_text(" ")
+
+    data[brand_text] = []
+
+    brands = category.parent.find_all("div", class_="wp-block-uagb-image")
+
+    for brand in brands:
+        brand_link = brand.find("figure").find("a")["href"]
+        data[brand_text].append(brand_link)
