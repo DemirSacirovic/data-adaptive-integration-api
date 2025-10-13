@@ -1,32 +1,36 @@
 import requests
 from bs4 import BeautifulSoup
 
-response = requests.get("https://swissmarketplace.group")
-soup = BeautifulSoup(response.text, "html.parser")
 
-meet_section = soup.find(
-    "div", class_="wp-block-uagb-advanced-heading", string="Meet our Brands"
-)
+def scrape_brands():
+    response = requests.get("https://swissmarketplace.group")
+    soup = BeautifulSoup(response.text, "html.parser")
 
-if not meet_section:
-    raise ValueError("Page is broken!")
+    meet_section = soup.find(
+        "div", class_="wp-block-uagb-advanced-heading", string="Meet our Brands"
+    )
 
-categories_headings = meet_section.find_next("div")
+    if not meet_section:
+        raise ValueError("Page is broken!")
 
-if not categories_headings:
-    raise ValueError("Page is broken!")
+    categories_headings = meet_section.find_next("div")
 
-categories = categories_headings.find_all("div", class_="portfolio-headings")
+    if not categories_headings:
+        raise ValueError("Page is broken!")
 
-data = {}
+    categories = categories_headings.find_all("div", class_="portfolio-headings")
 
-for category in categories:
-    brand_text = category.get_text(" ")
+    data = {}
 
-    data[brand_text] = []
+    for category in categories:
+        brand_text = category.get_text(" ")
 
-    brands = category.parent.find_all("div", class_="wp-block-uagb-image")
+        data[brand_text] = []
 
-    for brand in brands:
-        brand_link = brand.find("figure").find("a")["href"]
-        data[brand_text].append(brand_link)
+        brands = category.parent.find_all("div", class_="wp-block-uagb-image")
+
+        for brand in brands:
+            brand_link = brand.find("figure").find("a")["href"]
+            data[brand_text].append(brand_link)
+
+    return data
