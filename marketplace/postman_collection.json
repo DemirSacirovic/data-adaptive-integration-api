@@ -1,0 +1,242 @@
+{
+  "info": {
+    "name": "SMG Marketplace API",
+    "description": "Collection for testing SMG brand and career endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Brands",
+      "item": [
+        {
+          "name": "Get All Brands",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/brands/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["brands", ""]
+            },
+            "description": "Returns all brand links grouped by vertical (Real Estate, Automotive, etc.)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Brands - Include Filter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/brands/?include=Automotive&include=Finance & Insurance",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["brands", ""],
+              "query": [
+                {
+                  "key": "include",
+                  "value": "Automotive",
+                  "description": "Include only Automotive vertical"
+                },
+                {
+                  "key": "include",
+                  "value": "Finance & Insurance",
+                  "description": "Include only Finance & Insurance vertical"
+                }
+              ]
+            },
+            "description": "Returns only the specified verticals (Automotive and Finance & Insurance)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Brands - Exclude Filter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/brands/?exclude=Real Estate",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["brands", ""],
+              "query": [
+                {
+                  "key": "exclude",
+                  "value": "Real Estate",
+                  "description": "Exclude Real Estate vertical"
+                }
+              ]
+            },
+            "description": "Returns all verticals except Real Estate"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Brands - Error (Both Include and Exclude)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/brands/?include=Automotive&exclude=Real Estate",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["brands", ""],
+              "query": [
+                {
+                  "key": "include",
+                  "value": "Automotive"
+                },
+                {
+                  "key": "exclude",
+                  "value": "Real Estate"
+                }
+              ]
+            },
+            "description": "Should return 400 error - cannot use both include and exclude simultaneously"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Careers",
+      "item": [
+        {
+          "name": "Get All Careers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/careers/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["careers", ""]
+            },
+            "description": "Returns all job titles grouped by location"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Careers - Include Filter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/careers/?include=Zürich, Switzerland&include=Belgrade, Serbia",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["careers", ""],
+              "query": [
+                {
+                  "key": "include",
+                  "value": "Zürich, Switzerland",
+                  "description": "Include only Zürich jobs"
+                },
+                {
+                  "key": "include",
+                  "value": "Belgrade, Serbia",
+                  "description": "Include only Belgrade jobs"
+                }
+              ]
+            },
+            "description": "Returns only jobs from the specified locations (Zürich and Belgrade)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Careers - Exclude Filter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/careers/?exclude=Belgrade, Serbia&exclude=Valbonne, France",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["careers", ""],
+              "query": [
+                {
+                  "key": "exclude",
+                  "value": "Belgrade, Serbia",
+                  "description": "Exclude Belgrade jobs"
+                },
+                {
+                  "key": "exclude",
+                  "value": "Valbonne, France",
+                  "description": "Exclude Valbonne jobs"
+                }
+              ]
+            },
+            "description": "Returns all jobs except from Belgrade and Valbonne"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Careers - Error (Both Include and Exclude)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/careers/?include=Zürich, Switzerland&exclude=Belgrade, Serbia",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["careers", ""],
+              "query": [
+                {
+                  "key": "include",
+                  "value": "Zürich, Switzerland"
+                },
+                {
+                  "key": "exclude",
+                  "value": "Belgrade, Serbia"
+                }
+              ]
+            },
+            "description": "Should return 400 error - cannot use both include and exclude simultaneously"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["health"]
+        },
+        "description": "Health check endpoint for monitoring"
+      },
+      "response": []
+    },
+    {
+      "name": "Root",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": [""]
+        },
+        "description": "API root endpoint showing app name and version"
+      },
+      "response": []
+    }
+  ]
+}
